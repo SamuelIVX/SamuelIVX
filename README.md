@@ -1,5 +1,3 @@
-[Portfolio](https://samuelivx.github.io) · [LinkedIn](https://www.linkedin.com/in/samuelhb)
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="dark_static_mode.svg">
   <source media="(prefers-color-scheme: light)" srcset="light_static_mode.svg">
