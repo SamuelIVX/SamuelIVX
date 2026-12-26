@@ -24,6 +24,6 @@ jobs:
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
-          git add *_mode.svg
+          git add -- *_mode.svg
           git commit -m "chore: update profile svgs" || exit 0
           git push
