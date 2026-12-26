@@ -1,0 +1,19 @@
+# Shared verification managed by SamuelIVX/workflows
+name: Shared verification
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: shared-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  secrets:
+    uses: SamuelIVX/workflows/.github/workflows/gitleaks.yml@96444f3d6e8330b5d272dc7127a6201260974921 # v1.1.0
+  workflows:
+    uses: SamuelIVX/workflows/.github/workflows/workflow-validation.yml@96444f3d6e8330b5d272dc7127a6201260974921 # v1.1.0

@@ -1,0 +1,10 @@
+# Keep pinned shared workflow and action references current.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    groups:
+      shared-ci:
+        patterns: ["SamuelIVX/workflows*"]
