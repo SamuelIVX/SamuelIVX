@@ -1,5 +1,6 @@
 """Regression checks for the profile SVG's columns and value alignment."""
 
+from html.parser import HTMLParser
 import unittest
 from pathlib import Path
 import xml.etree.ElementTree as ET
@@ -124,9 +125,24 @@ class ProfileLayoutTests(unittest.TestCase):
                 css = moving.find('s:defs/s:style', ns).text
                 self.assertIn('prefers-reduced-motion: reduce', css)
                 self.assertIn('.existing-aura { animation: none !important; }', css)
-        readme = Path(__file__).with_name('README.md').read_text()
-        self.assertIn('light_static_mode.svg', readme)
-        self.assertIn('dark_static_mode.svg', readme)
+
+    def test_profile_picture(self):
+        tags = []
+        parser = HTMLParser()
+        parser.handle_starttag = lambda name, attrs: tags.append((name, dict(attrs)))
+        parser.handle_endtag = lambda name: tags.append(("/" + name, {}))
+        parser.handle_data = lambda text: self.assertFalse(text.strip())
+        parser.feed(Path(__file__).with_name("README.md").read_text())
+        parser.close()
+        self.assertEqual([name for name, _ in tags],
+                         ["picture", "source", "source", "img", "/picture"])
+        for (_, attrs), mode in zip(tags[1:3], ("dark", "light")):
+            self.assertEqual(attrs["media"], f"(prefers-color-scheme: {mode})")
+            self.assertEqual(attrs["srcset"], f"{mode}_static_mode.svg")
+        image = tags[3][1]
+        self.assertEqual(image["src"], "dark_static_mode.svg")
+        for term in ("Samuel", "systems", "developer tools", "security"):
+            self.assertIn(term, image["alt"])
 
 
 if __name__ == "__main__":
